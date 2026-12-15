@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>my everything ❤️</title>
+<style>
+body{margin:0;font-family:Arial;background:#fff5f5;text-align:center;color:#5b2a2a;padding:10px}
+.envelope{margin:50px auto 20px;width:100%;max-width:330px;background:#f3d9c8;padding:20px;border-radius:15px}
+input{padding:12px;width:85%;border-radius:20px;border:1px solid #ddd;text-align:center;font-size:16px;margin-top:15px}
+button{margin-top:12px;padding:10px 30px;border:none;border-radius:20px;background:#b94a48;color:#fff;font-size:16px;cursor:pointer}
+#content{display:none;padding:10px;max-width:600px;margin:auto}
+#msg{font-size:19px;line-height:1.9;text-align:right;background:#fff;padding:15px;border-radius:15px}
+.counter{background:#fff;padding:15px;border-radius:15px;margin:20px 0;font-size:18px}
+.music{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;padding:10px 15px;border-radius:30px;display:none;width:90%;max-width:360px;z-index:99}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="envelope">
+    <div>LOVE</div>
+    <h1>my everything ❤️</h1>
+    <p>ENTER THE SECRET WORD</p>
+    <input id="pass" type="text" placeholder="• password •">
+    <br><button onclick="unlock()">Unlock ❤️</button>
+    <p id="wrong" style="color:red;display:none">الباسورد غلط يا روح قلبي 🥺</p>
+  </div>
+</div>
+
+<div id="content">
+  <div style="font-size:40px">😍</div>
+  <h2>بحبك ❤️</h2>
+  <div class="counter">
+    احنا مع بعض بقالنا<br>
+    <b id="days">0</b> يوم
+    <br><span style="font-size:14px">من يوم 14/12/2026</span>
+  </div>
+  <div id="msg"></div>
+  <br><p>ربنا يخليكي ليا يا بنوتي 🫂❤️</p>
+  <br><br><br>
+</div>
+
+<div class="music" id="musicBar">
+  🎵 عيزاني اقول بحبك - رامي صبري
+  <audio id="song" controls loop style="width:100%;margin-top:8px">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<p id="msgData" style="display:none">انا كل يوم بحبك عن اليوم اللي قبله ، حبي ليكي بيزيد فى قلبي عمري ما عرفت ابطل احبك عشان أنا كل يوم بتمني من ربنا إننا منبعدش عن بعض أبدا ، ربنا يخاليكي ليا يروح قلبي ونفضيل سوا العمر كله عشان أنا مليش غيرك حرفيا ف الدنيا دي كلها ، والله انتي الدنيا بلفيها ، انتي كل حاجه ليا حرفيا انتي بقيتي حتي مني ، ومقدرش استغنا عنك آبدا ف يوم م الأيام ، ومقدرش أعيش يوم ونتي مش معايا أنا بحبك بجد وبتمني من قلبي أننا نفضل مع بعض ونكمل حياتنا مع بعض ومنبعدش أبدا ومنتفرقش أبدا مهما حصل ، مهما عدينا بظروف ومشاكل نفسي نفضل سوا ومع بعض ، ومفيش حاجه تقدر تفارقنا ع بعض واصلا مفيش حاجه تقدر تفارقنا ع بعض عشان أنا أصلا مليش غيرك في الحياه عمتا ومش هعرف أعيش من غيرك ، ربنا يخاليكي ليا يبنوتي وميحرمنيش منك أبدا يعمري 😍😍❤️🫂</p>
+
+<script>
+function unlock(){
+  var p = document.getElementById('pass').value.trim();
+  if(p === '27/9/2011'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('content').style.display='block';
+    document.getElementById('musicBar').style.display='block';
+    var start = new Date(2026,11,14);
+    var now = new Date();
+    var diff = Math.floor((now - start)/(1000*60*60*24));
+    if(diff < 0) diff = 0;
+    document.getElementById('days').innerText = diff;
+    var message = document.getElementById('msgData').textContent;
+    var i=0;
+    var el=document.getElementById('msg');
+    var timer=setInterval(function(){
+      el.textContent += message[i];
+      i++;
+      if(i>=message.length) clearInterval(timer);
+    }, 25);
+    var audio = document.getElementById('song');
+    audio.play().catch(function(){});
+  } else {
+    document.getElementById('wrong').style.display='block';
+  }
+}
+</script>
+</body>
+</html>
