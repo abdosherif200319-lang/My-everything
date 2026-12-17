@@ -3,79 +3,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>my everything ❤️</title>
+<title>happy new year</title>
 <style>
-body{margin:0;font-family:Arial;background:#fff5f5;text-align:center;color:#5b2a2a;padding:10px}
-.envelope{margin:50px auto 20px;width:100%;max-width:330px;background:#f3d9c8;padding:20px;border-radius:15px}
-input{padding:12px;width:85%;border-radius:20px;border:1px solid #ddd;text-align:center;font-size:16px;margin-top:15px}
-button{margin-top:12px;padding:10px 30px;border:none;border-radius:20px;background:#b94a48;color:#fff;font-size:16px;cursor:pointer}
-#content{display:none;padding:10px;max-width:600px;margin:auto}
-#msg{font-size:19px;line-height:1.9;text-align:right;background:#fff;padding:15px;border-radius:15px}
-.counter{background:#fff;padding:15px;border-radius:15px;margin:20px 0;font-size:18px}
-.music{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;padding:10px 15px;border-radius:30px;display:none;width:90%;max-width:360px;z-index:99}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#3d0a12;font-family:Georgia,serif;color:#fff;overflow-x:hidden;text-align:center}
+.snow{position:fixed;top:-10px;color:#fff;animation:fall linear infinite;z-index:1;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh)}}
+.page{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative;z-index:2}
+.page.active{display:flex}
+.envelope{width:340px;max-width:90vw;background:#fff8e7;border-radius:8px;position:relative;padding:40px 20px 20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.envelope:before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:#fff;border-bottom:2px dashed #e8dcc0;border-radius:8px 8px 0 0}
+.envelope h2{color:#5a1a1a;font-style:italic;font-weight:normal;font-size:32px}
+.seal{width:70px;height:70px;background:#7a1a1a;border-radius:50%;margin:20px auto;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;box-shadow:0 0 0 3px #a33, inset 0 0 10px rgba(0,0,0,.4)}
+input{background:transparent;border:none;border-bottom:1px solid #d4b98a;color:#e8c88a;text-align:center;font-size:22px;padding:10px;outline:none;width:200px;font-family:inherit}
+input::placeholder{color:#b89a6a}
+.btn{background:#2a070d;border:1px solid #d4b98a;color:#e8c88a;padding:12px 30px;border-radius:30px;margin-top:20px;cursor:pointer;font-size:16px}
+.letter{background:#fff8e7;color:#4a2c2c;width:360px;max-width:92vw;border:10px solid #f5e6c8;border-radius:12px;padding:25px 20px;text-align:right;line-height:1.9;position:relative}
+.letter h3{text-align:center;font-style:italic;color:#6b2a2a;margin-bottom:10px}
+.letter p{font-size:16px}
+.gallery{width:340px;max-width:92vw;height:440px;position:relative;margin:15px 0}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:15px;position:absolute;top:0;left:0;display:none;border:5px solid #fff8e7}
+.gallery img.show{display:block}
+.counter{display:flex;gap:8px;justify-content:center;margin:15px 0}
+.counter div{background:#fff8e7;color:#4a2c2c;padding:12px 8px;border-radius:10px;min-width:70px}
+.counter b{font-size:24px;display:block}
+.counter span{font-size:11px}
 </style>
 </head>
 <body>
 
-<div id="lock">
+<div class="page active" id="p1">
   <div class="envelope">
-    <div>LOVE</div>
-    <h1>my everything ❤️</h1>
-    <p>ENTER THE SECRET WORD</p>
-    <input id="pass" type="text" placeholder="• password •">
-    <br><button onclick="unlock()">Unlock ❤️</button>
-    <p id="wrong" style="color:red;display:none">الباسورد غلط يا روح قلبي 🥺</p>
+    <h2>happy new year</h2>
+    <div class="seal" onclick="wrongPass()">🌹</div>
+    <p style="color:#999;font-size:14px">tap the seal</p>
   </div>
+  <p style="margin-top:20px;color:#d4b98a">secret word</p>
+  <input id="pass" placeholder="اكتبي الكلمة" inputmode="numeric">
+  <button class="btn" onclick="check()">→</button>
+  <p id="err" style="color:#ff9a9a;margin-top:10px"></p>
 </div>
 
-<div id="content">
-  <div style="font-size:40px">😍</div>
-  <h2>بحبك ❤️</h2>
+<div class="page" id="p2">
+  <div class="letter">
+    <h3>my fav person</h3>
+    <p>
+    كلمتين كده قبل دخول السنه الجديده 😍😍<br><br>
+    أنا كل يوم بحبك عن اليوم اللي قبله ، حبي ليكي بيزيد ف قلبي عمري ما عرفت ابطل احبك عشان أنا كل يوم بتمني من ربنا إننا منبعتش عن بعض أبدا ، ربنا يخاليكي ليا يروحقلبي ونفضل سوا العمر كله عشان أنا مليش غيرك حرفيا ف الدنيا دي كلها ، واللّه انتي الدنيا بلفيها ، انتي كل حاجه ليا حرفيا انتي بقيتي حتي مني ، ومقدرش استغنا عنك أبدا ف يوم م الأيام ، ومقدرش أعيش يوم ونتي مش معايا أنا بحبك بجد وبتمني من قلبي أننا نفضل مع بعض ونكمل حياتنا مع بعض ومنبعدش أبدا ومنتفرقش أبدا مهما حصل ، مهما عدينا بظروف ومشاكل نفسي نفضل سوا ومع بعض ، ومفيش حاجه تقدر تفارقنا ع بعض وانشالله مفيش حاجه تقدر تفارقنا ع بعض عشان أنا أصلا مليش غيرك في الحياه عمتا ومش هعرف أعيش من غيرك ، ربنا يخاليكي لياً يبنوتي وميحر منيش منك أبدا بعمري 😍❤️❤️🫂🫂😘
+    </p>
+  </div>
+  <button class="btn" onclick="show('p3')">Our memories →</button>
+</div>
+
+<div class="page" id="p3">
+  <h2>ذكرياتنا سوا</h2>
+  <div class="gallery" onclick="nextPic()">
+    <img src="pic1.jpg" class="show">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+    <img src="pic4.jpg">
+    <img src="pic5.jpg">
+    <img src="pic6.jpg">
+  </div>
+  <p id="count">1 / 6</p>
+  <p style="font-size:13px;color:#d4b98a">tap or swipe - دوسي على الصورة</p>
+  <button class="btn" onclick="show('p4')">بقالنا سوا ↓</button>
+</div>
+
+<div class="page" id="p4">
+  <h2>بقالنا سوا</h2>
   <div class="counter">
-    احنا مع بعض بقالنا<br>
-    <b id="days">0</b> يوم
-    <br><span style="font-size:14px">من يوم 14/12/2026</span>
+    <div><b id="d">0</b><span>DAYS</span></div>
+    <div><b id="h">0</b><span>HOURS</span></div>
+    <div><b id="m">0</b><span>MINS</span></div>
+    <div><b id="s">0</b><span>SECS</span></div>
   </div>
-  <div id="msg"></div>
-  <br><p>ربنا يخليكي ليا يا بنوتي 🫂❤️</p>
-  <br><br><br>
+  <p>since 5 November 2025</p>
+  <p style="margin:10px 0;color:#e8c88a">وكل ثانية بتعدي بنبسط اكتر اننا سوا</p>
+  <h3 style="margin-top:20px;font-style:italic">merry christmas ❤️</h3>
+  <button class="btn" onclick="show('p2')">Read it again ↺</button>
 </div>
 
-<div class="music" id="musicBar">
-  🎵 عيزاني اقول بحبك - رامي صبري
-  <audio id="song" controls loop style="width:100%;margin-top:8px">
-    <source src="song.mp3" type="audio/mpeg">
-  </audio>
-</div>
-
-<p id="msgData" style="display:none">انا كل يوم بحبك عن اليوم اللي قبله ، حبي ليكي بيزيد فى قلبي عمري ما عرفت ابطل احبك عشان أنا كل يوم بتمني من ربنا إننا منبعدش عن بعض أبدا ، ربنا يخاليكي ليا يروح قلبي ونفضيل سوا العمر كله عشان أنا مليش غيرك حرفيا ف الدنيا دي كلها ، والله انتي الدنيا بلفيها ، انتي كل حاجه ليا حرفيا انتي بقيتي حتي مني ، ومقدرش استغنا عنك آبدا ف يوم م الأيام ، ومقدرش أعيش يوم ونتي مش معايا أنا بحبك بجد وبتمني من قلبي أننا نفضل مع بعض ونكمل حياتنا مع بعض ومنبعدش أبدا ومنتفرقش أبدا مهما حصل ، مهما عدينا بظروف ومشاكل نفسي نفضل سوا ومع بعض ، ومفيش حاجه تقدر تفارقنا ع بعض واصلا مفيش حاجه تقدر تفارقنا ع بعض عشان أنا أصلا مليش غيرك في الحياه عمتا ومش هعرف أعيش من غيرك ، ربنا يخاليكي ليا يبنوتي وميحرمنيش منك أبدا يعمري 😍😍❤️🫂</p>
+<audio id="song" loop><source src="song.mp3" type="audio/mpeg"></audio>
 
 <script>
-function unlock(){
-  var p = document.getElementById('pass').value.trim();
-  if(p === '27/9/2011'){
-    document.getElementById('lock').style.display='none';
-    document.getElementById('content').style.display='block';
-    document.getElementById('musicBar').style.display='block';
-    var start = new Date(2026,11,14);
-    var now = new Date();
-    var diff = Math.floor((now - start)/(1000*60*60*24));
-    if(diff < 0) diff = 0;
-    document.getElementById('days').innerText = diff;
-    var message = document.getElementById('msgData').textContent;
-    var i=0;
-    var el=document.getElementById('msg');
-    var timer=setInterval(function(){
-      el.textContent += message[i];
-      i++;
-      if(i>=message.length) clearInterval(timer);
-    }, 25);
-    var audio = document.getElementById('song');
-    audio.play().catch(function(){});
-  } else {
-    document.getElementById('wrong').style.display='block';
+let idx=0;
+const pics=document.querySelectorAll('.gallery img');
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('song').play().catch(()=>{});
+  window.scrollTo(0,0);
+}
+function check(){
+  if(document.getElementById('pass').value.trim() === '2027'){
+    show('p2');
+  }else{
+    document.getElementById('err').innerText='جربي تاني يروحي';
   }
 }
+function wrongPass(){ alert('اكتبي الكلمة السر الأول 2027'); }
+function nextPic(){
+  pics[idx].classList.remove('show');
+  idx=(idx+1)%pics.length;
+  pics[idx].classList.add('show');
+  document.getElementById('count').innerText=(idx+1)+' / '+pics.length;
+}
+for(let i=0;i<30;i++){
+  let s=document.createElement('div'); s.className='snow'; s.innerHTML='❄️';
+  s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(4+Math.random()*5)+'s';
+  s.style.fontSize=(10+Math.random()*12)+'px'; s.style.opacity=.7;
+  document.body.appendChild(s);
+}
+const start=new Date('2025-11-05T00:00:00');
+setInterval(()=>{
+  let diff=new Date()-start;
+  document.getElementById('d').innerText=Math.floor(diff/86400000);
+  document.getElementById('h').innerText=Math.floor(diff/3600000)%24;
+  document.getElementById('m').innerText=Math.floor(diff/60000)%60;
+  document.getElementById('s').innerText=Math.floor(diff/1000)%60;
+},1000);
 </script>
 </body>
 </html>
